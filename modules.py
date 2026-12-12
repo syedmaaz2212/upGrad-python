@@ -31,10 +31,27 @@ import random
 # print(f"Total .py files in the directory are : {total_py_files}")
 
 #-------------------------------- import random eg. ------------------------------------#
-letters = ""
+# letters = ""
 
-for i in range(8):
-    ascii = random.randint(65, 90)
-    letters += chr(ascii)
+# for i in range(8):
+#     ascii = random.randint(65, 90)
+#     letters += chr(ascii)
 
-print(f"Random generated letters : {letters}")
+# print(f"Random generated letters : {letters}")
+
+#---------------------- Persistent Run Counter (os + File I/O) -------------------------#
+if not (os.path.exists("counter.txt")):
+    file = open("counter.txt", "w")
+    file.write("1")
+    file.close()
+else:
+    with open("counter.txt", "r") as file:
+        count = int(file.read())
+
+    count += 1
+
+    with open("counter.txt", "w") as file:
+        file.write(str(count))
+
+    print(f"This script has been run {count} times.")
+
